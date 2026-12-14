@@ -1,0 +1,7 @@
+.driftpact/
+.vercel/
+.env*
+**/__pycache__/
+**/*.pyc
+*.zip
+tests/

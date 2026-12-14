@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Overview · DriftPact</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Workspace">
+      <a class="brand" href="#overview"><img src="/favicon.svg" width="38" height="38" alt=""><span>DriftPact</span></a>
+      <div class="workspace">
+        <span class="workspace-icon" data-icon="layers" aria-hidden="true"></span>
+        <div><strong>FinTech sandbox</strong><small>Synthetic data</small></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a data-view="overview" href="#overview" aria-current="page"><span data-icon="grid" aria-hidden="true"></span>Overview</a>
+        <a data-view="remediation" href="#remediation"><span data-icon="arrows" aria-hidden="true"></span>Remediation</a>
+        <a data-view="audit" href="#audit"><span data-icon="shield" aria-hidden="true"></span>Audit trail</a>
+      </nav>
+      <div class="sidebar-foot"><span class="connection-dot" id="sidebar-dot"></span><span id="sidebar-status">Connecting</span></div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <div class="breadcrumb"><span>FinTech sandbox</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="connection"><span class="connection-dot" id="topbar-dot"></span><span id="connection">Connecting</span></div>
+      </header>
+
+      <div class="main-content">
+        <div id="notice" role="status" aria-live="polite"></div>
+
+        <section id="overview" class="view" aria-labelledby="overview-title">
+          <header class="page-header">
+            <div><h1 id="overview-title">Privacy operations</h1><p>Monitor sensitive data flows and act on consent changes.</p></div>
+            <div class="actions">
+              <button class="button secondary" type="button" data-command="leak"><span data-icon="activity" aria-hidden="true"></span>Simulate drift</button>
+              <button class="button primary" type="button" data-command="traffic"><span data-icon="play" aria-hidden="true"></span>Generate traffic</button>
+            </div>
+          </header>
+
+          <div class="metrics" aria-label="Workspace metrics">
+            <article class="metric"><div><span>Monitored services</span><span class="metric-icon violet" data-icon="layers" aria-hidden="true"></span></div><strong id="metric-services">—</strong><small id="metric-online">Connecting to services</small></article>
+            <article class="metric"><div><span>Schema drift alerts</span><span class="metric-icon amber" data-icon="activity" aria-hidden="true"></span></div><strong id="metric-alerts">—</strong><small>New categories by endpoint</small></article>
+            <article class="metric"><div><span>Linked data flows</span><span class="metric-icon blue" data-icon="network" aria-hidden="true"></span></div><strong id="metric-flows">—</strong><small>Service and category pairs</small></article>
+            <article class="metric"><div><span>Remediation jobs</span><span class="metric-icon green" data-icon="arrows" aria-hidden="true"></span></div><strong id="metric-jobs">—</strong><small id="metric-jobs-detail">Awaiting job data</small></article>
+          </div>
+
+          <div class="columns">
+            <div class="stack">
+              <article class="panel">
+                <header class="panel-header"><div><h2>Schema drift</h2><p>New sensitive categories detected in API traffic.</p></div><span class="card-icon amber" data-icon="activity" aria-hidden="true"></span></header>
+                <div id="drift-list" class="drift-list"></div>
+              </article>
+              <article class="panel">
+                <header class="panel-header"><div><h2>Customer lineage</h2><p>Where this customer's data was observed.</p></div><code class="customer-id" data-customer>—</code></header>
+                <div class="table-wrap">
+                  <table><thead><tr><th scope="col">Service</th><th scope="col">Categories</th><th scope="col">Purpose</th><th scope="col">Last seen</th></tr></thead><tbody id="lineage-rows"></tbody></table>
+                </div>
+              </article>
+            </div>
+
+            <div class="stack">
+              <article class="panel">
+                <header class="panel-header"><div><h2>Consent controls</h2><p>Revoke a purpose for <code data-customer>—</code>.</p></div><span class="card-icon violet" data-icon="shield" aria-hidden="true"></span></header>
+                <form class="consent-form" id="consent-form">
+                  <label for="purpose">Purpose</label>
+                  <select id="purpose" name="purpose"><option value="marketing">Marketing</option><option value="loan_processing">Loan processing</option></select>
+                  <button class="button primary revoke" type="submit" id="revoke"><span data-icon="ban" aria-hidden="true"></span>Revoke consent</button>
+                  <div id="consent-status" class="form-status"></div>
+                </form>
+              </article>
+              <article class="panel">
+                <header class="panel-header"><div><h2>Partner services</h2><p>Pause a partner to exercise retries.</p></div><span class="card-icon blue" data-icon="server" aria-hidden="true"></span></header>
+                <ul class="partners" id="partner-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="remediation" class="view" aria-labelledby="remediation-title" hidden>
+          <header class="page-header">
+            <div><h1 id="remediation-title">Remediation</h1><p>Follow partner delivery, retries, and legal holds.</p></div>
+            <a class="button secondary" href="#overview"><span data-icon="grid" aria-hidden="true"></span>Go to overview</a>
+          </header>
+          <div class="metrics" aria-label="Remediation metrics">
+            <article class="metric"><div><span>Open jobs</span><span class="metric-icon violet" data-icon="arrows" aria-hidden="true"></span></div><strong id="open-jobs">—</strong><small>Pending, running, or retrying</small></article>
+            <article class="metric"><div><span>Acknowledged</span><span class="metric-icon green" data-icon="check" aria-hidden="true"></span></div><strong id="ack-jobs">—</strong><small>Confirmed by the partner</small></article>
+            <article class="metric"><div><span>Dead letters</span><span class="metric-icon amber" data-icon="activity" aria-hidden="true"></span></div><strong id="failed-jobs">—</strong><small>Failed jobs available to retry</small></article>
+            <article class="metric"><div><span>Legal holds</span><span class="metric-icon blue" data-icon="shield" aria-hidden="true"></span></div><strong id="hold-count">—</strong><small>Categories retained by policy</small></article>
+          </div>
+          <article class="panel">
+            <header class="panel-header"><div><h2>Partner jobs</h2><p>Delivery status and the latest attempt for each action.</p></div>
+              <div class="filter"><label for="job-filter">Status</label><select id="job-filter"><option value="">All statuses</option><option value="PENDING">Pending</option><option value="RUNNING">Running</option><option value="RETRYING">Retrying</option><option value="ACKNOWLEDGED">Acknowledged</option><option value="FAILED">Failed</option></select></div>
+            </header>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Partner</th><th scope="col">Category</th><th scope="col">Action</th><th scope="col">Status</th><th scope="col">Attempts</th><th scope="col">Delivery details</th></tr></thead><tbody id="job-rows"></tbody></table></div>
+          </article>
+          <article class="panel lower-panel">
+            <header class="panel-header"><div><h2>Legal holds</h2><p>Categories retained under the configured rules.</p></div><span class="card-icon blue" data-icon="shield" aria-hidden="true"></span></header>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Service</th><th scope="col">Category</th><th scope="col">Purpose</th><th scope="col">Rule</th><th scope="col">Expires</th></tr></thead><tbody id="hold-rows"></tbody></table></div>
+          </article>
+        </section>
+
+        <section id="audit" class="view" aria-labelledby="audit-title" hidden>
+          <header class="page-header">
+            <div><h1 id="audit-title">Audit trail</h1><p>Verify the integrity of the recorded lifecycle events.</p></div>
+            <div class="actions">
+              <a class="button secondary" href="/api/audit/export" download><span data-icon="download" aria-hidden="true"></span>Export audit pack</a>
+              <button class="button primary" type="button" data-command="verify"><span data-icon="shield" aria-hidden="true"></span>Verify live chain</button>
+            </div>
+          </header>
+          <div class="columns audit-columns">
+            <article class="panel">
+              <header class="panel-header"><div><h2>Chain checkpoint</h2><p>Save the head hash to verify later against a trusted checkpoint.</p></div><span class="card-icon violet" data-icon="shield" aria-hidden="true"></span></header>
+              <div class="audit-checkpoint"><div><span>Entries</span><strong id="audit-count">—</strong></div><div><span>SHA-256 head hash</span><code id="audit-head">—</code></div></div>
+            </article>
+            <article class="panel">
+              <header class="panel-header"><div><h2>Verify a file</h2><p>Check an exported DriftPact audit pack.</p></div><span class="card-icon blue" data-icon="download" aria-hidden="true"></span></header>
+              <form id="audit-form" class="audit-form">
+                <label for="audit-file">Audit pack JSON</label>
+                <input id="audit-file" type="file" accept=".json,application/json" required>
+                <label for="audit-checkpoint">Trusted head hash (optional)</label>
+                <input id="audit-checkpoint" type="text" minlength="64" maxlength="64" pattern="[a-fA-F0-9]{64}" spellcheck="false" autocomplete="off">
+                <button class="button secondary" type="submit" id="verify-file">Verify file</button>
+              </form>
+            </article>
+          </div>
+          <article class="panel lower-panel">
+            <header class="panel-header"><div><h2>Recent events</h2><p>For the complete history, export the audit pack.</p></div><span class="card-icon green" data-icon="activity" aria-hidden="true"></span></header>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Sequence</th><th scope="col">Event</th><th scope="col">Recorded</th><th scope="col">Entry hash</th></tr></thead><tbody id="event-rows"></tbody></table></div>
+          </article>
+        </section>
+
+        <footer class="main-footer">
+          <button class="button secondary compact" id="demo-reset" type="button" data-command="reset" hidden>Reset synthetic demo</button>
+          <span id="inspection-status">Waiting for inspection status</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.driftpact/
+__pycache__/
+*.py[cod]
+.vercel
+.env*
+DriftPact-demo.zip

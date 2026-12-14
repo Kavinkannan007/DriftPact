@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "id": "demo_kyc_retention",
+      "match": {"service": "kyc"},
+      "action": "LEGAL_HOLD",
+      "retention_days": 365
+    }
+  ],
+  "default": {"id": "default_revoked_purpose", "action": "DELETE"}
+}
